@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>3D 小鎮電玩店</title>
+  <!-- 載入版面樣式表 -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- 使用 importmap 指定 "three" 對應本地的 lib/three.module.js，不依賴 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 過關橫幅：回到小鎮後在畫面上方中央顯示得分 -->
+  <div id="clear-banner" class="hidden">闖關完成！得分 0 / 3</div>
+
+  <!-- 互動提示文字：電腦版在下方中央，手機版改到上方中央 -->
+  <div id="prompt-text" class="hidden">按 E 開門</div>
+
+  <!-- 黑色轉場遮罩：進店與出店時平滑淡入淡出 -->
+  <div id="fade-overlay"></div>
+
+  <!-- 手機觸控操作區：方向鍵在左下角，圓形 E 按鈕在右下角 -->
+  <div id="touch-controls">
+    <div id="dpad">
+      <button class="dpad-btn up" data-key="ArrowUp" aria-label="往前">↑</button>
+      <button class="dpad-btn left" data-key="ArrowLeft" aria-label="左轉">←</button>
+      <button class="dpad-btn down" data-key="ArrowDown" aria-label="往後">↓</button>
+      <button class="dpad-btn right" data-key="ArrowRight" aria-label="右轉">→</button>
+    </div>
+    <button id="action-btn" aria-label="開門">E</button>
+  </div>
+
+  <!-- 全視窗遊戲容器：按 E 進入時展開至 100vw × 100dvh 並載入 game/index.html -->
+  <div id="game-overlay" class="hidden" aria-modal="true" role="dialog">
+    <!-- 離開遊戲按鈕：就算未過關也能隨時離開並走出電玩店 -->
+    <button id="exit-game-btn" type="button" aria-label="離開遊戲">← 離開電玩店</button>
+    <iframe id="game-iframe" src="" title="電玩店闖關遊戲" allow="autoplay; fullscreen"></iframe>
+  </div>
+
+  <!-- 主程式（使用 ES Module 載入） -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
